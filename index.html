@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TAMILAN CRAFT | GEMS</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: white;
+
+    /* YOUR MINECRAFT BACKGROUND */
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.30),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("minecraft-bg.png");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    background-attachment: fixed;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+
+    overflow-x: hidden;
+}
+
+
+/* Main website card */
+
+.container {
+
+    width: 100%;
+
+    max-width: 780px;
+
+    padding: 40px 28px;
+
+    text-align: center;
+
+    background: rgba(3, 12, 7, 0.82);
+
+    border: 2px solid rgba(0, 255, 136, 0.8);
+
+    border-radius: 24px;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 0 15px rgba(0, 255, 136, 0.7),
+        0 0 50px rgba(0, 255, 136, 0.25),
+        inset 0 0 30px rgba(0, 255, 136, 0.08);
+}
+
+
+/* Gem */
+
+.gem {
+
+    font-size: 65px;
+
+    margin-bottom: 10px;
+
+    animation: gemGlow 1.5s infinite alternate;
+}
+
+
+@keyframes gemGlow {
+
+    from {
+
+        transform: scale(1);
+
+        filter:
+            drop-shadow(0 0 5px #00ff88);
+    }
+
+    to {
+
+        transform: scale(1.08);
+
+        filter:
+            drop-shadow(0 0 25px #00ff88);
+    }
+}
+
+
+/* 🌈 Rainbow title */
+
+.rainbow-title {
+
+    font-size: clamp(28px, 7vw, 58px);
+
+    font-weight: 900;
+
+    line-height: 1.15;
+
+    background: linear-gradient(
+        90deg,
+
+        #ff0000,
+        #ff7300,
+        #ffff00,
+        #00ff00,
+        #00ffff,
+        #008cff,
+        #8a2be2,
+        #ff00ff,
+        #ff0000
+    );
+
+    background-size: 400% 100%;
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        rainbowMove 4s linear infinite;
+
+    text-shadow:
+        0 0 20px rgba(255,255,255,0.25);
+}
+
+
+@keyframes rainbowMove {
+
+    0% {
+
+        background-position: 0% 50%;
+    }
+
+    100% {
+
+        background-position: 400% 50%;
+    }
+}
+
+
+/* Subtitle */
+
+.subtitle {
+
+    margin-top: 15px;
+
+    margin-bottom: 30px;
+
+    color: #d6ffe7;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+}
+
+
+/* Server information */
+
+.server-box {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 16px;
+}
+
+
+/* Information boxes */
+
+.box {
+
+    padding: 20px;
+
+    background:
+        rgba(0, 0, 0, 0.40);
+
+    border:
+        1px solid
+        rgba(80, 255, 160, 0.45);
+
+    border-radius: 16px;
+
+    box-shadow:
+        inset 0 0 20px
+        rgba(0, 255, 120, 0.05);
+}
+
+
+/* Labels */
+
+.title {
+
+    color: #69ffad;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+
+/* IP / Port text */
+
+.value {
+
+    margin-top: 10px;
+
+    margin-bottom: 15px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    word-break: break-word;
+}
+
+
+/* All buttons */
+
+button,
+a {
+
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition:
+        transform 0.2s,
+        filter 0.2s,
+        box-shadow 0.2s;
+}
+
+
+button:hover,
+a:hover {
+
+    transform: translateY(-3px);
+
+    filter: brightness(1.15);
+}
+
+
+button:active,
+a:active {
+
+    transform: translateY(1px);
+}
+
+
+/* Copy button */
+
+.copy {
+
+    background:
+        linear-gradient(
+            135deg,
+            #39ff95,
+            #079c51
+        );
+
+    color: #001b0d;
+
+    box-shadow:
+        0 4px 0 #056633,
+        0 0 15px
+        rgba(0, 255, 120, 0.3);
+}
+
+
+.copy:active {
+
+    box-shadow:
+        0 2px 0 #056633;
+}
+
+
+/* Bottom buttons */
+
+.buttons {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 16px;
+
+    margin-top: 20px;
+}
+
+
+/* Discord */
+
+.discord {
+
+    background:
+        linear-gradient(
+            135deg,
+            #7289da,
+            #5865f2
+        );
+
+    color: white;
+
+    box-shadow:
+        0 0 18px
+        rgba(88, 101, 242, 0.4);
+}
+
+
+/* YouTube */
+
+.youtube {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff3b3b,
+            #d90000
+        );
+
+    color: white;
+
+    box-shadow:
+        0 0 18px
+        rgba(255, 0, 0, 0.35);
+}
+
+
+/* Footer */
+
+footer {
+
+    margin-top: 28px;
+
+    color: #b0c9b9;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* Copy notification */
+
+#toast {
+
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 25px;
+
+    transform:
+        translateX(-50%)
+        translateY(30px);
+
+    padding:
+        13px 22px;
+
+    background:
+        rgba(4, 20, 11, 0.95);
+
+    border:
+        2px solid #35ff91;
+
+    border-radius: 12px;
+
+    color: #baffd8;
+
+    font-weight: bold;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 0 20px
+        rgba(0, 255, 120, 0.45);
+
+    z-index: 100;
+}
+
+
+#toast.show {
+
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding: 15px;
+
+        background-position:
+            center center;
+    }
+
+
+    .container {
+
+        padding: 30px 17px;
+
+        border-radius: 18px;
+    }
+
+
+    .server-box {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .buttons {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .gem {
+
+        font-size: 55px;
+    }
+
+
+    .rainbow-title {
+
+        font-size: 31px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- 💎 GEM -->
+
+    <div class="gem">
+        💎
+    </div>
+
+
+    <!-- 🌈 SERVER NAME -->
+
+    <h1 class="rainbow-title">
+
+        𝗧𝗔𝗠𝗜𝗟𝗔𝗡 𝗖𝗥𝗔𝗙𝗧 | 𝗚𝗘𝗠𝗦
+
+    </h1>
+
+
+    <!-- SUBTITLE -->
+
+    <p class="subtitle">
+
+        ⛏️ Welcome to TAMILAN CRAFT! ⛏️
+
+        <br>
+
+        💎 Your Minecraft adventure starts here! 💎
+
+    </p>
+
+
+
+    <!-- SERVER INFO -->
+
+    <div class="server-box">
+
+
+        <!-- SERVER IP -->
+
+        <div class="box">
+
+            <div class="title">
+
+                Server IP
+
+            </div>
+
+
+            <div class="value">
+
+                tamilancraft.mcsh.io
+
+            </div>
+
+
+            <button
+                class="copy"
+                onclick="copyText(
+                    'tamilancraft.mcsh.io',
+                    'IP Copied! 🎮'
+                )">
+
+                📋 COPY IP
+
+            </button>
+
+        </div>
+
+
+
+        <!-- BEDROCK PORT -->
+
+        <div class="box">
+
+            <div class="title">
+
+                Bedrock Port
+
+            </div>
+
+
+            <div class="value">
+
+                19132
+
+            </div>
+
+
+            <button
+                class="copy"
+                onclick="copyText(
+                    '19132',
+                    'Port Copied! 🎮'
+                )">
+
+                📋 COPY PORT
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SOCIAL BUTTONS -->
+
+    <div class="buttons">
+
+
+        <!-- DISCORD -->
+
+        <a
+            class="discord"
+            href="https://discord.gg/MWEGbkz5k"
+            target="_blank"
+            rel="noopener">
+
+            💬 JOIN DISCORD
+
+        </a>
+
+
+
+        <!-- OWNER YOUTUBE -->
+
+        <a
+            class="youtube"
+            href="https://youtube.com/@mrmilkytamil?si=0QjUZZyjLGqUV8eX"
+            target="_blank"
+            rel="noopener">
+
+            ▶️ OWNER YOUTUBE
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 TAMILAN CRAFT | GEMS
+
+        <br>
+
+        💎 Minecraft Server 💎
+
+    </footer>
+
+
+</div>
+
+
+
+<!-- COPY TOAST -->
+
+<div id="toast"></div>
+
+
+
+<script>
+
+function copyText(text, message) {
+
+    navigator.clipboard.writeText(text)
+
+    .then(function() {
+
+        const toast =
+            document.getElementById("toast");
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+
+        setTimeout(function() {
+
+            toast.classList.remove("show");
+
+        }, 1800);
+
+    })
+
+    .catch(function() {
+
+        alert(
+            "Copy this: " + text
+        );
+
+    });
+
+}
+
+</script>
+
+
+</body>
+  </html>
